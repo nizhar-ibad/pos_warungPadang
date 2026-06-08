@@ -5,8 +5,8 @@ if (isset($_GET['aksi'])) {
     $aksi = $_GET['aksi'];
 
     if ($aksi == 'insert') {
-     $nama = $_POST['nama'];
-     insertrole($conn, $nama);   
+        $nama = $_POST['nama_role'];
+        insertRole($conn, $nama);
     } else if ($aksi == 'edit') {
         
     }  else if ($aksi == 'update') {
@@ -24,7 +24,7 @@ function readrole($conn)
 }
 
 
-function insertrole($conn, $nama)
+function insertRole($conn, $nama)
 {
     $query = "insert into role (nama) values ('$nama')";
     $result = $conn->execute_query($query);

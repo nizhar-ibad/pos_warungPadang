@@ -256,11 +256,9 @@
                                     <td class="px-6 py-4">
                                         <span><?= $nomor++ ?></span>
                                     </td>
-                                     <td class="py-3 px-4">
-                                    <span class="px-3 py-1 rounded-full text-xs font-semibold <?= $badge ?>">
-                                        <?= $row['nama'] ?>
-                                    </span>
-                                </td>
+                                     <td class="px-6 py-4">
+                                        <span class="px-2 py-1 bg-emerald-50 text-emerald-700 text-label-md rounded-full"><?= $row['nama'] ?></span>
+                                    </td>
 
                                     </td>
                                     <td class="px-6 py-4 text-right">
