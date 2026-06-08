@@ -8,9 +8,12 @@ if (isset($_GET['aksi'])) {
         $nama = $_POST['nama_role'];
         insertRole($conn, $nama);
     } else if ($aksi == 'edit') {
-        
-    }  else if ($aksi == 'update') {
-        
+        $id = $_GET['id'];
+        $data = showDataEditRole($conn, $id)->fetch_assoc();
+    }else if ($aksi == 'update') {
+        $id = $_POST['id'];
+        $nama = $_POST['nama_role'];
+        updateRole($conn, $id, $nama);
     }  else if ($aksi == 'delete') {
        deleterole($conn, $_GET['id']);
     }
@@ -37,16 +40,20 @@ function insertRole($conn, $nama)
 }
 function showDataEditrole($conn, $id)
 {
-    $query = "select * from role where id='$id'";
+    $query = "select * from role where id = $id";
     $result = $conn->execute_query($query);
-    return $result->fetch_assoc();
+    return $result;
 }
-function updaterole($conn,$nama) {
-    $conn->execute_query("
-        UPDATE role SET
-            nama=$nama;
-    ");
-    header("Location: index.php");
+function updateRole($conn, $id, $nama)
+{
+    $query = "update role set nama = '$nama' where id = $id";
+    $result = $conn->execute_query($query);
+
+    if ($result) {
+        header("Location: index.php");
+    } else {
+        echo "Gagal Mengupdate Role";
+    }
 }
 function deleterole($conn, $id)
 {

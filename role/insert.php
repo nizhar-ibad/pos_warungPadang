@@ -154,7 +154,7 @@
     </style>
 </head>
 
-<body class="bg-surface text-on-surface flex min-h-screen">
+<body class="bg-slate-500 text-slate-800 flex min-h-screen">
     <!-- SideNavBar (Shared Component) -->
     <?php
     require_once '../layout/sidebar.php';
@@ -163,20 +163,14 @@
     <main class="flex-1 flex flex-col h-screen overflow-hidden">
         <!-- TopNavBar (Shared Component) -->
         <?php
-        require_once '../layout/top_navbar.php';
+        require_once '../layout/topnavbar.php';
         ?>
         <!-- Scrollable Canvas -->
-        <div class="flex-1 overflow-y-auto p-6 space-y-6 bg-surface-container-lowest">
+        <div class="flex-1 overflow-y-auto p-6 space-y-6 bg-slate-500">
 
             <div class="w-full max-w-5xl">
                 <!-- Header Section -->
-                <div class="flex flex-col md:flex-row md:items-center justify-between mb-lg gap-4">
-                    <div>
-                        <h1 class="font-headline-lg text-on-surface">Add New Role</h1>
-                        <p class="text-body-md text-on-surface-variant">Create a new entry for your store's roles.</p>
-                    </div>
-
-                </div>
+                
                 <!-- Form Grid -->
                 <div class="grid grid-cols-1 lg:grid-cols-1 gap-lg">
                     <!-- Left Column: Details -->
@@ -186,18 +180,26 @@
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
                                 <div class="md:col-span-2 flex flex-col gap-xs">
-                                    <form action="action.php?aksi=insert" method="post">
-                                        <label class="font-label-md text-on-surface-variant">Role Name</label>
+                                     <div class="mb-6">
+                                    <h1 class="text-3xl font-bold text-yellow-500">
+                                        Add Product
+                                    </h1>
+                                    <p class="text-slate-500 mt-1">
+                                        Tambahkan role baru ke inventory.
+                                    </p>
+                                </div>
+                                    <form action="role_action.php?aksi=insert" method="post">
+                                        <label class="font-label-md text-on-surface-variant text-yellow-500">Role Name</label>
                                         <input class="w-full p-md border border-outline-variant rounded-lg font-body-md focus:ring-2 focus:ring-primary-container focus:outline-none" placeholder="e.g. Admin" type="text" name="nama_role" />
 
                                 </div>
 
                             </div>
                             <div class="flex gap-3 mt-3 hidden md:flex">
-                                <a href="index.php" class="px-lg py-3 rounded-xl border border-outline font-label-lg text-on-surface hover:bg-surface-container-high transition-colors">
+                                <a href="index.php" class="px-lg py-3 rounded-xl border border-outline font-label-lg text-on-surface hover:bg-surface-container-high transition-colors text-yellow-500">
                                     Cancel
                                 </a>
-                                <button type="submit" class="px-lg py-3 rounded-xl bg-primary text-on-primary font-label-lg hover:opacity-90 transition-opacity flex items-center gap-2">
+                                <button type="submit" class="px-lg py-3 rounded-xl bg-yellow-500 text-on-primary font-label-lg hover:opacity-90 transition-opacity flex items-center gap-2">
                                     <span class="material-symbols-outlined" data-icon="save">save</span>
                                     Save Role
                                 </button>
